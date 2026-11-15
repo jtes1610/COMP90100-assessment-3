@@ -34,6 +34,28 @@ def fetch_all_cities(cities):
 
     return results
 
+def update_log(log_path, new_results):
+
+    # Start with an empty list 
+    log = []
+
+    # Try to read the existing log file 
+    try:
+        with open(log_path, "r") as file:
+            log = json.load(file)
+
+    # If the file does not exist, keep the empty list 
+    except FileNotFoundError:
+        pass
+
+    # Add the new weather records
+    log.extend(new_results)
+
+    # Save the updated log to the file 
+    with open(log_path, "w") as file:
+        json.dump(log, file, indent=2)
+
+
 # Example test
 
 if __name__ == "__main__":
