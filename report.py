@@ -40,7 +40,7 @@ def generate_report(log_path, output_path):
         end_date = max(timestamps)
 
     # Convert weather codes into easy to read descriptions
-    # Convert weather codes into readable descriptions
+    
     weather_descriptions = {
         0: "Clear sky",
         1: "Mainly clear",
@@ -71,6 +71,31 @@ def generate_report(log_path, output_path):
         96: "Thunderstorm with slight hail",
         99: "Thunderstorm with heavy hail"
     }
+
+    # Start building the HTML page
+    html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Weather Report</title>
+    </head>
+    <body>
+        <h1>Weather Report</h1>
+        <p>Generated at: {generated_at}</p>
+
+        <h2>Summary</h2>
+        <p>Total records: {total_records}</p>
+        <p>Cities tracked: {", ".join(cities)}</p>
+        <p>Date range: {start_date} to {end_date}</p>
+
+        <h2>Weather Observations</h2>
+    """
+
+
+
+
+
 
 # Example test
 
