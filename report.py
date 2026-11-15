@@ -137,6 +137,18 @@ def generate_report(log_path, output_path):
                 <td>{description}</td>
             </tr>
         """
+        
+    # Close the HTML table and page
+    html += """
+        </table>
+    </body>
+    </html>
+    """
+
+    # Write the completed HTML report to a file
+    with open(output_path, "w", encoding="utf-8") as file:
+        file.write(html)
+    
 
 
 
