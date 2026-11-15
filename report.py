@@ -107,6 +107,37 @@ def generate_report(log_path, output_path):
             </tr>
     """
 
+    # Process each weather observation in the JSON log 
+    for record in log:
+
+        # Get the city name and fetch the timestamp 
+        city = record["city"]
+        timestamp = record["fetched_at"]
+
+        # Get the weather dictionary for this observation 
+        weather = record["weather"]
+
+        # Extract the required weather information 
+        temperature = weather["temperature"]
+        windspeed = weather["windspeed"]
+        weathercode = weather["weathercode"]
+
+        # Convert the numeric weather code to a description 
+        # Return "Unknown" if the code is not in the dictionary 
+        description = weather_descriptions.get(weathercode, "Unknown")
+
+        # Add a new table row for this weather observation 
+        # Each <td> creates a cell containing weather data 
+        html += f"""
+            <tr>
+                <td>{city}</td>
+                <td>{timestamp}</td>
+                <td>{temperature}</td>
+                <td>{windspeed}</td>
+                <td>{description}</td>
+            </tr>
+        """
+
 
 
 
