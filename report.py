@@ -73,6 +73,7 @@ def generate_report(log_path, output_path):
     }
 
     # Start building the HTML page
+    # Use an f-string to insert the report information into HTML
     html = f"""
     <!DOCTYPE html>
     <html>
@@ -91,6 +92,21 @@ def generate_report(log_path, output_path):
 
         <h2>Weather Observations</h2>
     """
+
+    # Add the weather table headings
+    # Each <th> creates a column in the table
+
+    html += """
+        <table border="1">
+            <tr>
+                <th>City</th>
+                <th>Timestamp</th>
+                <th>Temperature (°C)</th>
+                <th>Windspeed (km/h)</th>
+                <th>Weather Description</th>
+            </tr>
+    """
+
 
 
 
