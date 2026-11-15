@@ -55,6 +55,58 @@ def update_log(log_path, new_results):
     with open(log_path, "w") as file:
         json.dump(log, file, indent=2)
 
+def summarise_log(log_path):
+
+    # Read the existing weather log 
+    with open(log_path, "r") as file:
+        log = json.load(file)
+
+    # Count the total number of records 
+    total_records = len(log)
+
+    # Handle an empty log 
+    if total_records == 0:
+        return {
+            "total_records": 0,
+            "cities_tracked": [],
+            "latest_fetch": None, 
+            "avg_temperature": None
+        }
+    
+    # Prepare variables for the calculations
+    cities = []
+    latest_fetch = None
+    total_temperature = 0
+
+    # Process every record in the log 
+    for record in log:
+
+        # Collect unique city names
+        city = record["city"]
+        if city not in cities:
+            cities.append(city)
+
+        # Find the most recent fetch timestamp
+        fetched_at = record["fetched_at"]
+        if latest_fetch is None or fetched_at > latest_fetch:
+            latest_fetch = fetched_at
+
+        # Add the temperature to the running total 
+        total_temperature += record["weather"]["temperature"]
+
+    # Sort city names alphabetically
+    cities.sort()
+
+    # Calculate the average temperature
+    avg_temperature  = round(total_temperature / total_records, 2)
+
+    # Return the required summary dictionary
+    return {
+        "total_records": total_records,
+        "cities_tracked": cities,
+        "latest_fetch": latest_fetch,
+        "avg_temperature": avg_temperature
+    }
 
 # Example test
 
